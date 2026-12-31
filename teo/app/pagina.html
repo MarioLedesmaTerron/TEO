@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEO</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--fondo:#f6f6f4;--hoja:#fff;--tinta:#1b1b1a;--suave:#63635f;--linea:#dededa;--linea2:#ecece8;--marca:#17463f;--marca2:#e6efec;--mal:#a32a1c;--mal2:#fbeeec;--aviso:#7a5200;--aviso2:#fcf4e2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:28px;padding:0 28px;height:56px;background:var(--hoja);border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:5}
+header b{font-size:17px;letter-spacing:-.01em}
+nav{display:flex;gap:4px;height:100%}
+nav button{border:0;background:none;padding:0 14px;height:100%;color:var(--suave);cursor:pointer;border-bottom:2px solid transparent}
+nav button:disabled{color:#b4b4ae;cursor:default}
+nav button[aria-current=step]{color:var(--tinta);border-bottom-color:var(--marca);font-weight:600}
+main{max-width:1120px;margin:0 auto;padding:32px 28px 80px}
+h1{font-size:24px;letter-spacing:-.015em;margin:0 0 6px;line-height:1.25}
+h2{font-size:16px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}
+.s{color:var(--suave)} .p{font-size:13px}
+section.hoja{background:var(--hoja);border:1px solid var(--linea);border-radius:8px;padding:20px 22px;margin:16px 0}
+.fila{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px 16px;margin-top:14px}
+label{display:block;font-size:13px;color:var(--suave)}
+label>input,label>select,label>textarea{display:block;margin-top:4px;color:var(--tinta);font-size:15px}
+input:not([type=checkbox],[type=radio]),select,textarea{width:100%;padding:7px 10px;border:1px solid #c9c9c4;border-radius:6px;background:#fff;min-height:38px}
+textarea{font:13px/1.5 Consolas,Menlo,monospace}
+:focus-visible{outline:2px solid var(--marca);outline-offset:1px}
+.b{border:1px solid #c9c9c4;background:#fff;border-radius:6px;padding:7px 14px;min-height:38px;cursor:pointer;white-space:nowrap}
+.b:hover{background:var(--linea2)} .b.si{background:var(--marca);border-color:var(--marca);color:#fff;font-weight:600} .b.si:hover{background:#0f3731}
+.b:disabled{opacity:.5;cursor:default} .b.x{border-color:transparent;background:none;color:var(--suave);padding:7px 8px}
+.tipos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.tipos label{border:1px solid #c9c9c4;border-radius:8px;padding:12px 14px;cursor:pointer;display:flex;gap:10px;color:var(--suave)}
+.tipos label:has(:checked){border-color:var(--marca);background:var(--marca2)} .tipos b{display:block;color:var(--tinta);font-size:15px}
+.nota{border-radius:6px;padding:10px 14px;margin:12px 0;background:var(--linea2)} .nota.mal{background:var(--mal2);color:var(--mal)} .nota.aviso{background:var(--aviso2);color:var(--aviso)}
+table{border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums} th,td{padding:6px 14px 6px 0;text-align:left;border-bottom:1px solid var(--linea2);white-space:nowrap}
+th{color:var(--suave);font-weight:600} td.n,th.n{text-align:right} .ancho{overflow:auto;max-width:100%}
+details{margin-top:14px} summary{cursor:pointer;color:var(--suave)}
+ul.lista{list-style:none;margin:8px 0 0;padding:0} ul.lista button{display:flex;justify-content:space-between;gap:16px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--linea2);background:none;padding:9px 6px;cursor:pointer} ul.lista button:hover{background:var(--linea2)}
+pre{background:#fbfbfa;border:1px solid var(--linea2);border-radius:6px;padding:12px 14px;max-height:340px;overflow:auto;white-space:pre-wrap;font:13px/1.55 Consolas,Menlo,monospace;margin:12px 0}
+dialog{border:1px solid var(--linea);border-radius:10px;padding:20px 22px;width:min(720px,94vw);box-shadow:0 12px 40px #0003} dialog::backdrop{background:#0005} dialog.foto{width:auto;max-width:96vw} dialog.foto img{max-width:90vw;max-height:82vh;display:block;margin-top:10px}
+#navegar ul{max-height:46vh;overflow:auto}
+.pestanas{display:flex;gap:4px;border-bottom:1px solid var(--linea);margin:20px 0 16px} .pestanas button{border:0;background:none;padding:8px 14px;cursor:pointer;color:var(--suave);border-bottom:2px solid transparent;margin-bottom:-1px} .pestanas [aria-selected=true]{color:var(--tinta);font-weight:600;border-color:var(--marca)}
+.figuras{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px} .figuras button{border:1px solid var(--linea);background:#fff;border-radius:8px;padding:12px;cursor:zoom-in;text-align:left} .figuras img{width:100%;height:220px;object-fit:contain;display:block;margin-bottom:8px}
+.leyenda{display:flex;gap:6px 16px;flex-wrap:wrap;margin:14px 0 4px} .leyenda label{display:flex;align-items:center;gap:7px;cursor:pointer;color:var(--tinta)} .leyenda i{width:11px;height:11px;border-radius:50%}
+#grafica{position:relative} #grafica svg{display:block;width:100%;height:auto;touch-action:pan-y} svg text{font:12.5px "Segoe UI",system-ui,sans-serif;fill:var(--suave)}
+#globo{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--linea);border-radius:6px;padding:7px 10px;font-size:13px;box-shadow:0 4px 14px #0002;white-space:nowrap} #globo b{display:block;font-size:15px}
+@media(max-width:640px){header{gap:10px;padding:0 12px}nav button{padding:0 8px;font-size:13px}main{padding:20px 14px 60px}.tipos{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .12s}}
+.dosc{display:grid;grid-template-columns:190px minmax(0,1fr);gap:32px;align-items:start} .lado{position:sticky;top:80px;display:block;height:auto} .lado h3{font-size:12.5px;color:var(--suave);font-weight:600;margin:14px 0 2px} .lado div:first-child h3{margin-top:0}
+.lado button{display:block;width:100%;height:auto;text-align:left;padding:5px 10px;border-radius:6px;border:0;color:var(--tinta)} .lado button:hover{background:var(--linea2)} .lado button[aria-current=true]{background:var(--marca2);font-weight:600}
+#modos{display:flex;gap:2px;background:var(--linea2);border-radius:8px;padding:3px} #modos button{border:0;background:none;border-radius:6px;padding:4px 14px;cursor:pointer;color:var(--suave)} #modos [aria-pressed=true]{background:#fff;color:var(--tinta);font-weight:600;box-shadow:0 1px 2px #0002}
+.ruta{margin-bottom:12px} label.marca{display:flex;gap:8px;align-items:center;align-self:end;min-height:38px;color:var(--tinta);font-size:15px}
+.pareja{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px} .sola{margin-top:14px} figure{margin:0;min-width:0} figure img{display:block;width:100%;max-height:70vh;object-fit:fill;background:#000;border-radius:4px} .sola figure img{width:auto;max-width:100%;min-width:min(100%,460px)} figcaption{font-size:13px;color:var(--suave);margin-top:4px;overflow-wrap:anywhere}
+.lienzo svg{display:block;cursor:crosshair;touch-action:none;background:#000;border-radius:4px;max-width:100%}
+@media(max-width:820px){.dosc{grid-template-columns:1fr;gap:12px}.lado{position:static;display:flex;flex-wrap:wrap;gap:0 14px}.lado h3{margin-top:4px}}
+</style>
+</head>
+<body>
+<header><b>TEO</b><div id="modos" role="group" aria-label="Qué hacer"></div><nav id="pasos" aria-label="Pasos"></nav></header>
+<main id="vista"></main>
+<dialog id="navegar" aria-label="Elegir archivo o carpeta"></dialog>
+<dialog id="foto" class="foto"></dialog>
+<script>
+"use strict";
+const CLAVE = new URLSearchParams(location.search).get("k");
+const $ = s => document.querySelector(s);
+/* Todo lo que viene de los datos entra como texto, nunca como HTML. */
+function h(tag, at = {}, ...hijos) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(at)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "value") e.value = v; else e.setAttribute(k, v === true ? "" : v);
+  }
+  e.append(...hijos.flat(9).filter(x => x !== null && x !== undefined && x !== false));
+  return e;
+}
+function s(tag, at = {}, ...hijos) {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(at)) e.setAttribute(k, v);
+  e.append(...hijos); return e;
+}
+async function api(accion, datos = {}) {
+  let r;
+  try { r = await fetch("/api/" + accion, {method: "POST", headers: {"X-Clave": CLAVE, "Content-Type": "application/json"}, body: JSON.stringify(datos)}); }
+  catch { throw new Error("la app se ha cerrado: vuelve a abrirla desde la terminal"); }
+  const d = await r.json();
+  if (d.error) throw new Error(d.error);
+  return d;
+}
+const enlace = n => `/archivo?k=${encodeURIComponent(CLAVE)}&nombre=${encodeURIComponent(n)}`;
+const num = v => v === null || v === undefined ? "–" : Math.abs(v) >= 1e6 ? (v / 1e6).toLocaleString("es", {maximumFractionDigits: 2}) + " M" : v.toLocaleString("es", Math.abs(v) >= 100 ? {maximumFractionDigits: 0} : {maximumSignificantDigits: 3});
+const nota = (texto, clase = "mal") => h("div", {class: "nota " + clase, role: clase === "mal" ? "alert" : "status"}, texto);
+/* Botón que espera: se bloquea mientras trabaja y enseña el error en `donde`. */
+function boton(texto, hacer, {clase = "", ocupado = texto + "…", donde} = {}) {
+  const b = h("button", {class: "b " + clase, type: "button"}, texto);
+  b.onclick = async () => {
+    const sitio = donde && donde(); if (sitio) sitio.replaceChildren();
+    b.disabled = true; b.textContent = ocupado;
+    try { await hacer(); } catch (e) { sitio ? sitio.replaceChildren(nota(e.message)) : alert(e.message); }
+    finally { b.disabled = false; b.textContent = texto; }
+  };
+  return b;
+}
+
+/* ---------- estado y pasos ---------- */
+let F = null, info = null, res = null, inicio = null, paso = 0, reloj = null, corre = false;
+const PASOS = ["Datos", "Configurar", "Analizar", "Resultados"];
+function ir(n) {
+  paso = n;
+  const listo = [true, !!F, corre || $("#vista").dataset.lanzado === "1", !!res];
+  $("#pasos").replaceChildren(...PASOS.map((t, i) => h("button", {type: "button", "aria-current": i === n ? "step" : null, disabled: !listo[i] && i !== n, onclick: () => ir(i)}, t)));
+  clearTimeout(reloj);
+  $("#vista").replaceChildren(...[verDatos, verConfigurar, verAnalizar, verResultados][n]().filter(Boolean));
+  scrollTo(0, 0);
+}
+
+/* ---------- 1. datos ---------- */
+function verDatos() {
+  const err = h("div"), ruta = h("input", {type: "text", placeholder: "Pega una ruta o pulsa Examinar", spellcheck: "false", value: info?.ruta || ""});
+  const cargar = async r => tomar(await api("mirar", {ruta: r.trim().replace(/^"|"$/g, "")}));
+  ruta.onkeydown = e => { if (e.key === "Enter") sigue.click(); };
+  const sigue = boton("Continuar", () => { if (!ruta.value.trim()) throw new Error("elige primero un archivo o una carpeta"); return cargar(ruta.value); }, {clase: "si", ocupado: "Leyendo…", donde: () => err});
+  const ejemplo = (t, cual) => boton(t, async () => tomar(await api("ejemplo", {cual})), {ocupado: "Preparando…", donde: () => err});
+  return [h("h1", {}, "¿Qué quieres analizar?"),
+    h("p", {class: "s"}, "Una tabla con un objeto por fila (núcleos, células, partículas…), una carpeta de tablas, una carpeta de TIFF, un proyecto .yaml o la carpeta de un análisis ya hecho."),
+    h("section", {class: "hoja"},
+      h("div", {class: "fila"}, h("label", {style: "flex:1 1 380px"}, "Archivo o carpeta", ruta),
+        h("button", {class: "b", type: "button", onclick: () => navegar(ruta.value, r => { ruta.value = r; sigue.click(); })}, "Examinar"), sigue), err),
+    h("section", {class: "hoja"}, h("h2", {}, "Sin datos a mano"), h("p", {class: "s"}, "Datos sintéticos, con el formulario ya relleno."),
+      h("div", {class: "fila"}, ejemplo("Tabla de un time-lapse", "tabla"), ejemplo("Imágenes fijadas (TIFF)", "imagenes"))),
+    inicio?.hechos.length ? h("section", {class: "hoja"}, h("h2", {}, "Análisis anteriores"),
+      h("ul", {class: "lista"}, inicio.hechos.map(x => h("li", {}, h("button", {type: "button", onclick: () => abrirResultado(x.ruta).catch(e => err.replaceChildren(nota(e.message)))}, h("span", {}, x.nombre.replaceAll("_", " ")), h("span", {class: "s p"}, x.fecha)))))) : null];
+}
+function tomar(d) {
+  if (d.resultado) return abrirResultado(d.resultado);
+  info = d;
+  const p = d.propuesta || {};
+  F = d.formulario || {fuente: d.fuente, ruta: d.ruta, tipo: "fijadas", nombre: d.ruta.split(/[\\/]/).filter(Boolean).pop().replace(/(\.\w{2,4})+$/, ""), grupos: [], medidas: [], escala: d.escala || (d.fuente === "tabla" ? [1, 1, 1] : [null, null, null]),
+    x: p.x, y: p.y, z: p.z, volumen: p.volumen, muestra: p.muestra, tiempo: p.tiempo, condicion: p.condicion, bloque: p.bloque, imagen: {canal: 1, metodo: "umbral", radio: 6, senales: []}, extra: ""};
+  F.escala ||= [1, 1, 1];
+  diseno = null; ir(1);
+}
+async function navegar(desde, elegir, solo) {
+  const d = $("#navegar");
+  async function pinta(ruta) {
+    let c; try { c = await api("carpeta", {ruta}); } catch (e) { d.querySelector(".nota")?.remove(); d.append(nota(e.message)); return; }
+    const une = n => c.ruta === "/" ? n : c.ruta.replace(/[\\/]$/, "") + c.sep + n;
+    const usar = r => { d.close(); elegir(r); };
+    d.replaceChildren(h("h2", {}, "Elegir archivo o carpeta"), h("p", {class: "s p", style: "overflow-wrap:anywhere"}, c.ruta),
+      h("ul", {class: "lista"}, c.padre ? h("li", {}, h("button", {type: "button", onclick: () => pinta(c.padre)}, "↑ Subir")) : null,
+        c.carpetas.map(n => h("li", {}, h("button", {type: "button", onclick: () => pinta(une(n))}, h("span", {}, n), h("span", {class: "s p"}, "carpeta")))),
+        (solo === "carpeta" ? [] : c.archivos).map(n => h("li", {}, h("button", {type: "button", onclick: () => usar(une(n))}, h("span", {}, n), h("span", {class: "s p"}, "abrir")))),
+        !c.carpetas.length && !c.archivos.length ? h("li", {class: "s"}, "No hay tablas, TIFF ni proyectos aquí.") : null,
+        solo === "carpeta" && c.archivos.length ? h("li", {class: "s p", style: "padding:9px 6px"}, `${c.archivos.length} archivos en esta carpeta`) : null),
+      h("div", {class: "fila", style: "margin-top:14px;justify-content:flex-end"}, h("button", {class: "b", type: "button", onclick: () => d.close()}, "Cancelar"),
+        solo !== "archivo" && c.ruta !== "/" && (c.archivos.length || solo) ? h("button", {class: "b si", type: "button", onclick: () => usar(c.ruta)}, solo ? "Usar esta carpeta" : "Usar la carpeta entera") : null));
+  }
+  await pinta(desde); if (!d.open) d.showModal();
+}
+
+/* ---------- 2. configurar ---------- */
+let diseno = null;
+function campo(texto, clave, {tipo = "text", obj = F, ...at} = {}) {
+  return h("label", {}, texto, h("input", {type: "text", inputmode: tipo === "number" ? "decimal" : null, value: obj[clave] ?? "", ...at, oninput: e => obj[clave] = e.target.value}));
+}
+function elegirCol(texto, clave, {nada, obj = F, numeros = false, cols, alCambiar} = {}) {
+  const lista = (cols || columnas()).filter(c => !numeros || c.numero), actual = obj[clave] || "";
+  if (actual && !lista.some(c => c.nombre === actual)) lista.push({nombre: actual, ejemplos: []});
+  return h("label", {}, texto, h("select", {value: null, onchange: e => { obj[clave] = e.target.value; alCambiar?.(); }},
+    h("option", {value: ""}, nada || "Elige una columna"),
+    lista.map(c => { const o = h("option", {value: c.nombre}, c.nombre + (c.ejemplos.length ? `  (${c.ejemplos[0].slice(0, 28)})` : "")); o.selected = c.nombre === actual; return o; })));
+}
+function columnas() {
+  if (F.fuente === "tabla") return info.columnas || [];
+  const primero = (info.archivos?.[0] || "").replace(/\.tiff?$/i, "");
+  return [{nombre: "archivo", numero: false, ejemplos: [primero]}, {nombre: "t", numero: true, ejemplos: ["eje T de la imagen"]}];
+}
+function medibles() {
+  if (F.fuente === "tabla") return (info.columnas || []).filter(c => c.numero);
+  return ["vol", "elongacion", "n_planos", "alto", ...(F.imagen.senales || []).filter(x => x.nombre).flatMap(x => ["ocupacion_" + x.nombre, "intensidad_" + x.nombre])].map(nombre => ({nombre, numero: true, ejemplos: []}));
+}
+function verConfigurar() {
+  const imagen = F.fuente === "imagenes", err = h("div"), rehacer = () => { const y = scrollY; ir(1); scrollTo(0, y); };
+  const conPatron = (texto, clave, nada) => [elegirCol(texto, clave, {nada}), campo("…quédate solo con este patrón", clave + "_extrae", {placeholder: "opcional, p. ej. day-(\\d+)", spellcheck: "false"})];
+  const escala = h("div", {class: "rejilla"}, ["x", "y", "z"].map((e, i) => h("label", {}, imagen ? `µm por píxel en ${e}` : `µm por unidad en ${e}`, h("input", {type: "text", inputmode: "decimal", value: F.escala[i] ?? "", oninput: ev => F.escala[i] = ev.target.value}))));
+  const tipo = (v, t, d) => h("label", {}, (() => { const r = h("input", {type: "radio", name: "tipo", value: v, onchange: () => F.tipo = v}); r.checked = F.tipo === v; return r; })(), h("span", {}, h("b", {}, t), d));
+  const forma = info.forma ? `${info.n_archivos} TIFF; el primero mide ${info.forma.join(" × ")} (${info.ejes})` : `${info.n_archivos} ${info.n_archivos === 1 ? "tabla" : "tablas"} con ${info.n_columnas} columnas`;
+  return [h("h1", {}, "Configurar"), h("p", {class: "s", style: "overflow-wrap:anywhere;max-width:none"}, `${F.ruta}: ${forma}.`),
+    h("section", {class: "hoja"}, h("h2", {}, "Tipo de experimento"),
+      h("div", {class: "tipos", role: "radiogroup", "aria-label": "Tipo de experimento"}, tipo("fijadas", "Imágenes fijadas", "Muestras distintas en cada tiempo. Se comparan condiciones dentro de cada tiempo."),
+        tipo("timelapse", "Time-lapse", "La misma muestra en todos los tiempos. Sale una tasa por muestra y se comparan tasas.")),
+      h("div", {class: "rejilla"}, campo("Nombre del análisis", "nombre"), campo("Qué son los objetos", "objeto", {placeholder: "núcleos, células…"}))),
+    imagen ? verSegmentar(rehacer) : h("section", {class: "hoja"}, h("h2", {}, "Posición y tamaño"),
+      h("div", {class: "rejilla"}, elegirCol("x", "x", {numeros: true}), elegirCol("y", "y", {numeros: true}), elegirCol("z", "z", {numeros: true}), elegirCol("Volumen", "volumen", {numeros: true, nada: "No hay"})), escala,
+      h("p", {class: "s p", style: "margin-top:10px"}, "Deja 1 si las coordenadas ya están en µm. El volumen usa la misma escala.")),
+    imagen ? h("section", {class: "hoja"}, h("h2", {}, "Escala"), escala) : null,
+    h("section", {class: "hoja"}, h("h2", {}, "Diseño del experimento"),
+      h("p", {class: "s p"}, "Si un dato va dentro de un nombre, elige la columna y escribe un patrón (expresión regular): se queda con lo que esté entre paréntesis."),
+      h("div", {class: "rejilla"}, conPatron("Muestra", "muestra", "Cada archivo es una muestra"), conPatron("Condición", "condicion", "Una sola condición"), conPatron("Tiempo", "tiempo", "Sin tiempo"),
+        campo("Cada unidad de tiempo equivale a", "tiempo_factor", {tipo: "number", placeholder: "1"}), campo("Unidad en las figuras", "unidad_tiempo", {placeholder: "h, día…"}),
+        elegirCol("Experimento o lote", "bloque", {nada: "Uno solo"}))),
+    verGrupos(rehacer), verMedidas(),
+    h("section", {class: "hoja"}, h("details", {style: "margin:0", open: !!F.extra}, h("summary", {}, "Opciones avanzadas"), h("p", {class: "s p", style: "margin-top:10px"}, "Claves del proyecto que no están en el formulario, en YAML: zonas, excluyentes, eje_objeto, metadatos, excluir, figuras, vecinos… Mandan sobre lo de arriba."),
+      h("div", {class: "rejilla"}, campo("Mínimo de objetos por muestra", "minimo", {tipo: "number", placeholder: "20"}), campo("Guardar en", "salida", {placeholder: inicio?.casa})),
+      h("textarea", {rows: 7, spellcheck: "false", "aria-label": "Opciones avanzadas en YAML", style: "margin-top:12px", oninput: e => F.extra = e.target.value, value: F.extra || "", placeholder: "zonas: {superficie: [0, 10], interior: [10, 1000]}"}))),
+    h("div", {class: "fila"}, boton("Comprobar", async () => { diseno = await api("comprobar", F); err.replaceChildren(...verDiseno()); err.scrollIntoView({block: "nearest"}); }, {clase: "si", ocupado: "Leyendo los datos…", donde: () => err})), err];
+}
+function verSegmentar(rehacer) {
+  const I = F.imagen; I.senales ||= [];
+  const err = h("div"), cual = {n: 0}, pide = (t, k, at) => campo(t, k, {obj: I, tipo: "number", ...at});
+  const metodo = h("select", {onchange: e => { I.metodo = e.target.value; rehacer(); }}, [["umbral", "Umbral (sin instalar nada)"], ["cellpose", "Cellpose" + (inicio?.cellpose ? "" : " (no instalado)")]].map(([v, t]) => { const o = h("option", {value: v}, t); o.selected = (I.metodo || "umbral") === v; return o; }));
+  const probar = boton("Probar en una imagen", async () => {
+    const r = await api("probar", {...F, cual: cual.n++});
+    err.replaceChildren(h("p", {class: "s p", style: "margin-top:12px"}, `${r.archivo}: ${r.por_plano.join(", ")} objetos en los planos centrales; diámetro típico ${num(r.diametro_um)} µm.` + (r.de > 1 ? " Pulsa otra vez para ver la siguiente imagen." : "")), h("img", {src: "data:image/png;base64," + r.imagen, alt: "Proyecciones y contornos de la segmentación", style: "width:100%"}));
+  }, {ocupado: "Segmentando…", donde: () => err});
+  return h("section", {class: "hoja"}, h("h2", {}, "Segmentación"), h("p", {class: "s p"}, "Se segmenta cada plano y las secciones que solapan se unen en objetos 3D. Los canales se cuentan desde 1."),
+    h("div", {class: "rejilla"}, h("label", {}, "Método", metodo), pide("Canal de los objetos", "canal"), I.metodo === "cellpose" ? [pide("Diámetro (píxeles)", "diametro", {placeholder: "automático"}), campo("Modelo", "modelo", {obj: I, placeholder: "el de Cellpose"})] : pide("Radio típico (píxeles)", "radio"),
+      pide("Limpiar con mediana de radio", "limpiar", {placeholder: "no limpiar"}), pide("Mínimo de planos por objeto", "min_planos", {placeholder: "2"})),
+    h("h2", {style: "margin-top:18px"}, "Otros canales que medir"),
+    I.senales.map((x, i) => h("div", {class: "rejilla"}, campo("Nombre", "nombre", {obj: x, onchange: rehacer}), campo("Canal", "canal", {obj: x, tipo: "number"}), campo("Intensidad de fondo", "umbral", {obj: x, tipo: "number", placeholder: "0"}), h("div", {style: "align-self:end"}, h("button", {class: "b x", type: "button", onclick: () => { I.senales.splice(i, 1); rehacer(); }}, "Quitar")))),
+    h("div", {class: "fila", style: "margin-top:12px"}, h("button", {class: "b", type: "button", onclick: () => { I.senales.push({nombre: "", canal: "", umbral: ""}); rehacer(); }}, "Añadir canal"), probar), err);
+}
+function verGrupos(rehacer) {
+  const vias = [["valor", "un valor está entre"], ["columna", "una etiqueta empieza por"], ["senal", "la señal ocupa del volumen entre"]];
+  return h("section", {class: "hoja"}, h("h2", {}, "Grupos de objetos"), h("p", {class: "s p"}, "Opcional. Por ejemplo, positivos para un marcador: se mide cuántos hay, dónde están y con quién se juntan."),
+    F.grupos.map((g, i) => {
+      const via = h("select", {onchange: e => { g.via = e.target.value; rehacer(); }}, vias.map(([v, t]) => { const o = h("option", {value: v}, t); o.selected = g.via === v; return o; }));
+      return h("div", {class: "rejilla"}, campo("Nombre", "nombre", {obj: g}), h("label", {}, "Pertenece si…", via), elegirCol("Columna", "de", {obj: g, cols: g.via === "columna" ? columnas() : medibles()}),
+        g.via === "columna" ? campo("Empieza por", "empieza", {obj: g}) : [campo("Mínimo", "min", {obj: g, tipo: "number"}), campo("Máximo", "max", {obj: g, tipo: "number", placeholder: "sin máximo"})],
+        h("div", {style: "align-self:end"}, h("button", {class: "b x", type: "button", onclick: () => { F.grupos.splice(i, 1); rehacer(); }}, "Quitar")));
+    }), h("button", {class: "b", type: "button", style: "margin-top:12px", onclick: () => { F.grupos.push({nombre: "", via: "valor", de: ""}); rehacer(); }}, "Añadir grupo"));
+}
+function verMedidas() {
+  const usadas = new Set([F.x, F.y, F.z, F.volumen, F.tiempo]), lista = medibles().filter(c => !usadas.has(c.nombre) && c.nombre !== "vol");
+  if (!lista.length) return null;
+  return h("section", {class: "hoja"}, h("h2", {}, "Medidas propias"), h("p", {class: "s p"}, "Opcional. Columnas que quieras promediar por muestra y comparar."),
+    h("div", {class: "leyenda"}, lista.map(c => { const k = h("input", {type: "checkbox", onchange: e => F.medidas = e.target.checked ? [...F.medidas, c.nombre] : F.medidas.filter(m => m !== c.nombre)}); k.checked = F.medidas.includes(c.nombre); return h("label", {}, k, c.nombre); })));
+}
+function verDiseno() {
+  const D = diseno, u = F.unidad_tiempo || "", solo = D.condiciones.length < 2;
+  const falta = !solo && !D.condiciones.includes(F.referencia), pocos = !solo && F.tipo === "fijadas" && D.cuenta.some(f => f.filter(n => n > 0 && n < 3).length);
+  const err = h("div"), ref = h("select", {onchange: e => F.referencia = e.target.value}, h("option", {value: ""}, "Sin comparar"), D.condiciones.map(c => { const o = h("option", {value: c}, c); o.selected = F.referencia === c; return o; }));
+  if (falta) F.referencia = "";
+  return [h("section", {class: "hoja"}, h("h2", {}, "Esto es lo que se va a analizar"),
+    h("p", {}, `${D.objetos === null ? "" : num(D.objetos) + " objetos, "}${D.muestras} muestras${D.instantes > D.muestras ? `, ${D.instantes} instantes` : ""}${D.bloques.length > 1 ? `, ${D.bloques.length} experimentos` : ""}. Por ejemplo: ${D.ejemplos.join(", ")}.`),
+    h("div", {class: "ancho"}, h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, D.tiempos.length > 1 ? `Tiempo${u ? ` (${u})` : ""}` : ""), D.condiciones.map(c => h("th", {class: "n"}, c)))),
+      h("tbody", {}, D.cuenta.slice(0, 40).map((f, i) => h("tr", {}, h("td", {}, D.tiempos.length > 1 ? num(D.tiempos[i]) : "Muestras"), f.map(n => h("td", {class: "n"}, n))))))),
+    D.cuenta.length > 40 ? h("p", {class: "s p"}, `Y ${D.cuenta.length - 40} tiempos más.`) : null,
+    D.avisos.map(a => nota(a, "aviso")), pocos ? nota("Hay condiciones con menos de 3 muestras en algún tiempo: ahí se dibuja, pero no se compara.", "aviso") : null,
+    h("div", {class: "fila", style: "margin-top:16px"}, solo ? null : h("label", {style: "min-width:220px"}, "Comparar todo con", ref),
+      boton("Analizar", async () => { await api("analizar", F); $("#vista").dataset.lanzado = "1"; corre = true; res = null; ir(2); }, {clase: "si", donde: () => err})), err)];
+}
+
+/* ---------- 3. analizar ---------- */
+function verAnalizar() {
+  const tit = h("h1", {"aria-live": "polite"}, "Analizando…"), txt = h("pre", {}), err = h("div"), sitio = h("p", {class: "s p", style: "overflow-wrap:anywhere;max-width:none"});
+  const para = h("button", {class: "b", type: "button", onclick: () => api("parar")}, "Parar");
+  async function mira() {
+    let e; try { e = await api("estado"); } catch (x) { err.replaceChildren(nota(x.message)); return; }
+    txt.textContent = e.lineas.join("\n") || "Arrancando…"; txt.scrollTop = txt.scrollHeight; sitio.textContent = e.salida ? "Se guarda en " + e.salida : "";
+    if (e.corriendo) { reloj = setTimeout(mira, 700); return; }
+    corre = false; para.remove();
+    if (e.ok) { if (!res) await abrirResultado(e.salida); else tit.textContent = "Análisis terminado"; return; }
+    tit.textContent = e.parado ? "Análisis parado" : "El análisis no ha terminado";
+    const fallo = [...e.lineas].reverse().find(l => /Error/.test(l));
+    err.replaceChildren(e.parado ? "" : nota(fallo ? fallo.replace(/^\w*Error: /, "") : "Mira el registro."), h("button", {class: "b", type: "button", onclick: () => ir(1)}, "Volver a la configuración"));
+  }
+  mira();
+  return [tit, sitio, txt, para, err];
+}
+
+/* ---------- 4. resultados ---------- */
+async function abrirResultado(ruta) {
+  res = await api("resultado", {ruta}); inicio = await api("inicio").catch(() => inicio);
+  const I = res.instantes, i = Object.fromEntries(I.columns.map((c, k) => [c, k]));
+  res.filas = I.data.map(f => Object.fromEntries(I.columns.map(c => [c, f[i[c]]])));
+  res.medidas = I.columns.filter(c => !["muestra", "t", "condicion", "bloque"].includes(c) && res.filas.some(f => typeof f[c] === "number"));
+  const ref = res.proyecto.referencia, cs = [...new Set(res.filas.map(f => f.condicion))].sort((a, b) => (b === ref) - (a === ref) || (a < b ? -1 : 1));
+  res.color = Object.fromEntries(cs.map((c, k) => [c, res.colores[k]])); res.ocultas = new Set(); res.medida = res.medidas[0]; res.log = false; res.pestana = 0;
+  ir(3);
+}
+function verResultados() {
+  const P = res.proyecto, cuerpo = h("div"), partes = [["Explorar", verExplorar], ["Figuras", verFiguras], ["Tablas", verTablas]];
+  const barra = h("div", {class: "pestanas", role: "tablist"});
+  const abre = k => { res.pestana = k; [...barra.children].forEach((b, i) => b.setAttribute("aria-selected", i === k)); cuerpo.replaceChildren(...partes[k][1]().filter(Boolean)); if (k === 0) dibuja(); };
+  barra.append(...partes.map(([t], k) => h("button", {type: "button", role: "tab", onclick: () => abre(k)}, t)));
+  setTimeout(() => abre(res.pestana));
+  const err = h("div");
+  return [h("div", {class: "fila", style: "justify-content:space-between"}, h("div", {}, h("h1", {}, P.nombre || "Resultados"), h("div", {class: "s p", style: "overflow-wrap:anywhere"}, `${new Set(res.filas.map(f => f.muestra)).size} muestras, ${P.tipo === "timelapse" ? "time-lapse" : "imágenes fijadas"}. ${res.ruta}`)),
+    h("div", {class: "fila"}, boton("Repetir con cambios", async () => tomar(await api("mirar", {ruta: res.ruta + "/proyecto.yaml"})), {ocupado: "Abriendo…", donde: () => err}), boton("Abrir carpeta", () => api("abrir_carpeta"), {donde: () => err}))), err, barra, cuerpo];
+}
+function verExplorar() {
+  const sel = h("select", {onchange: e => { res.medida = e.target.value; dibuja(); }}, res.medidas.map(m => { const o = h("option", {value: m}, res.nombres[m]); o.selected = m === res.medida; return o; }));
+  const log = h("input", {type: "checkbox", onchange: e => { res.log = e.target.checked; dibuja(); }}); log.checked = res.log;
+  const cs = Object.keys(res.color);
+  return [h("section", {class: "hoja"}, h("div", {class: "fila"}, h("label", {style: "flex:0 1 360px"}, "Medida", sel), h("label", {style: "display:flex;gap:7px;align-items:center;min-height:38px"}, log, "Escala logarítmica")),
+    cs.length > 1 ? h("div", {class: "leyenda"}, cs.map(c => { const k = h("input", {type: "checkbox", onchange: e => { e.target.checked ? res.ocultas.delete(c) : res.ocultas.add(c); dibuja(); }}); k.checked = !res.ocultas.has(c); return h("label", {}, k, h("i", {style: `background:${res.color[c]}`}), `${c} (n = ${new Set(res.filas.filter(f => f.condicion === c).map(f => f.muestra)).size})`); })) : null,
+    h("div", {id: "grafica"})), h("section", {class: "hoja", id: "compara"})];
+}
+function marcas(a, b, n = 5) {
+  const p0 = (b - a) / n || 1, e = 10 ** Math.floor(Math.log10(p0)), p = [1, 2, 2.5, 5, 10].map(k => k * e).find(k => k >= p0 * .999), r = [];
+  for (let v = Math.ceil(a / p - 1e-9) * p; v <= b + p * 1e-9; v += p) r.push(+v.toPrecision(12));
+  return r;
+}
+function marcasLog(a, b) {
+  const r = []; for (let d = Math.floor(Math.log10(a)); d <= Math.log10(b); d++) for (const k of [1, 2, 5]) { const v = k * 10 ** d; if (v >= a && v <= b) r.push(v); }
+  return r.length >= 2 ? r : marcas(a, b, 4).filter(v => v > 0);
+}
+function dibuja() {
+  const m = res.medida, tl = res.proyecto.tipo === "timelapse", u = res.proyecto.unidad_tiempo, caja = $("#grafica"), W = Math.max(caja.clientWidth, 320), H = Math.min(430, Math.max(300, W * .45)), L = 68, R = 14, T = 16, B = 46;
+  const todas = res.filas.filter(f => typeof f[m] === "number"), filas = todas.filter(f => !res.ocultas.has(f.condicion)), cs = Object.keys(res.color);
+  compara(m);
+  if (!filas.length) { caja.replaceChildren(h("p", {class: "s"}, "No hay nada que dibujar con esta selección.")); return; }
+  const vs = filas.map(f => f[m]), log = res.log && Math.min(...vs) > 0;
+  let lo = Math.min(...vs), hi = Math.max(...vs);
+  if (log) { const k = (hi / lo) ** .06 || 1.05; lo /= Math.max(k, 1.01); hi *= Math.max(k, 1.01); } else { const k = (hi - lo) * .07 || Math.abs(hi) * .1 || 1; lo = lo >= 0 && lo < (hi - lo) * .4 ? 0 : lo - k; hi += k; }
+  const g = v => log ? Math.log(v) : v, y = v => H - B - (g(v) - g(lo)) / (g(hi) - g(lo)) * (H - B - T);
+  const svg = s("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${res.nombres[m]} por ${tl ? "tiempo y muestra" : "condición"}`});
+  for (const v of log ? marcasLog(lo, hi) : marcas(lo, hi)) svg.append(s("line", {x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "#ecece8"}), s("text", {x: L - 8, y: y(v) + 4, "text-anchor": "end"}, num(v)));
+  const eje = (x, t) => svg.append(s("text", {x, y: H - B + 20, "text-anchor": "middle"}, t)), puntos = [];
+  const ts = [...new Set(todas.map(f => f.t))].sort((a, b) => a - b);
+  if (tl) {
+    const t0 = ts[0], t1 = ts.at(-1), x = t => L + 6 + (t - t0) / (t1 - t0 || 1) * (W - L - R - 12);
+    for (const t of marcas(t0, t1, Math.min(8, W / 90))) eje(x(t), num(t));
+    for (const mu of new Set(filas.map(f => f.muestra))) {
+      const fs = filas.filter(f => f.muestra === mu).sort((a, b) => a.t - b.t), pts = fs.map(f => ({f, x: x(f.t), y: y(f[m])}));
+      svg.append(s("polyline", {points: pts.map(p => `${p.x},${p.y}`).join(" "), fill: "none", stroke: res.color[fs[0].condicion], "stroke-width": 2, "stroke-linejoin": "round", opacity: .75, "data-m": mu})); puntos.push(...pts);
+    }
+  } else {
+    const ancho = (W - L - R) / ts.length, vis = cs.filter(c => !res.ocultas.has(c)), carril = Math.min(ancho * .84 / vis.length, ts.length > 1 ? 110 : 220);
+    ts.forEach((t, i) => {
+      const cx = L + ancho * (i + .5); if (ts.length > 1) eje(cx, num(t));
+      vis.forEach((c, k) => {
+        const fs = filas.filter(f => f.t === t && f.condicion === c).sort((a, b) => a[m] - b[m]); if (!fs.length) return;
+        const x0 = cx + (k - (vis.length - 1) / 2) * carril; if (ts.length === 1 && vis.length > 1) eje(x0, c);
+        fs.forEach((f, j) => { const p = {f, x: x0 + (fs.length > 1 ? ((j * .618034) % 1 - .5) * carril * .5 : 0), y: y(f[m])}; puntos.push(p); svg.append(s("circle", {cx: p.x, cy: p.y, r: fs.length > 40 ? 3.5 : 4.5, fill: res.color[c], stroke: "#fff", "stroke-width": 1.5})); });
+        const q = fs.length / 2, med = y(fs.length % 2 ? fs[Math.floor(q)][m] : (fs[q - 1][m] + fs[q][m]) / 2);
+        svg.append(s("line", {x1: x0 - carril * .36, x2: x0 + carril * .36, y1: med, y2: med, stroke: "#1b1b1a", "stroke-width": 2}));
+      });
+    });
+  }
+  svg.append(s("line", {x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: "#c9c9c4"}));
+  if (tl || ts.length > 1) svg.append(s("text", {x: (L + W - R) / 2, y: H - 6, "text-anchor": "middle"}, u ? `Tiempo (${u})` : "Tiempo"));
+  const aro = s("circle", {r: 7, fill: "none", stroke: "#1b1b1a", "stroke-width": 2, visibility: "hidden"}), globo = h("div", {id: "globo", hidden: true}); svg.append(aro);
+  const quita = () => { globo.hidden = true; aro.setAttribute("visibility", "hidden"); svg.querySelectorAll("polyline").forEach(p => p.setAttribute("opacity", .75)); };
+  svg.addEventListener("pointermove", e => {
+    const r = svg.getBoundingClientRect(), k = W / r.width, px = (e.clientX - r.left) * k, py = (e.clientY - r.top) * k;
+    let mejor = null, d = 45 ** 2; for (const p of puntos) { const q = (p.x - px) ** 2 + (p.y - py) ** 2; if (q < d) { d = q; mejor = p; } }
+    if (!mejor) return quita();
+    aro.setAttribute("cx", mejor.x); aro.setAttribute("cy", mejor.y); aro.setAttribute("visibility", "visible");
+    svg.querySelectorAll("polyline").forEach(p => p.setAttribute("opacity", p.dataset.m === mejor.f.muestra ? 1 : .2));
+    globo.replaceChildren(h("b", {}, num(mejor.f[m])), h("div", {}, mejor.f.muestra), h("div", {class: "s"}, mejor.f.condicion + (ts.length > 1 ? `, t = ${num(mejor.f.t)}${u ? " " + u : ""}` : ""))); globo.hidden = false;
+    const x = mejor.x / k; globo.style.left = Math.max(0, x + globo.offsetWidth + 16 > r.width ? x - globo.offsetWidth - 12 : x + 12) + "px"; globo.style.top = Math.max(0, mejor.y / k - globo.offsetHeight / 2) + "px";
+  });
+  svg.addEventListener("pointerleave", quita);
+  caja.replaceChildren(svg, globo, h("p", {class: "s p"}, tl ? "Cada línea es una muestra." : "Cada punto es una muestra; la raya es la mediana."));
+}
+function compara(m) {
+  const C = res.comparaciones, tl = res.proyecto.tipo === "timelapse", donde = $("#compara"), u = res.proyecto.unidad_tiempo;
+  const filas = (C?.data || []).map(f => Object.fromEntries(C.columns.map((c, i) => [c, f[i]]))).filter(f => f.medida === m), conT = !tl && filas.some(f => f.t !== undefined && f.t !== null) && new Set(res.filas.map(f => f.t)).size > 1;
+  donde.replaceChildren(h("h2", {}, tl ? "Comparación de tasas" : "Comparación"),
+    filas.length ? h("div", {class: "ancho"}, h("p", {class: "s p"}, (tl ? `Una tasa de cambio por muestra${u ? ` (por ${u})` : ""}: en las medidas de tamaño es relativa, 0,1 = +10 % aproximadamente. ` : "") + "Diferencia media dentro de cada experimento, permutaciones; p ajustada por todas las comparaciones."),
+      h("table", {}, h("thead", {}, h("tr", {}, conT ? h("th", {}, "Tiempo") : null, h("th", {}, "Condición"), h("th", {}, "Frente a"), ["n", "Mediana", "Mediana ref.", "Diferencia", "p ajustada"].map(t => h("th", {class: "n"}, t)))),
+        h("tbody", {}, filas.map(f => h("tr", {}, conT ? h("td", {}, num(f.t)) : null, h("td", {}, f.condicion), h("td", {}, f.referencia), h("td", {class: "n"}, `${f.n} / ${f.n_ref}`), h("td", {class: "n"}, num(f.mediana)), h("td", {class: "n"}, num(f.mediana_ref)), h("td", {class: "n"}, num(f.diferencia)),
+          h("td", {class: "n"}, f.p_ajustada === null ? "–" : f.p_ajustada < .05 ? h("strong", {}, num(f.p_ajustada) + " *") : num(f.p_ajustada))))))) : h("p", {class: "s"}, "No hay comparación de esta medida: hace falta una referencia y al menos 3 muestras por condición."));
+}
+function verFiguras() {
+  const amplia = f => { const d = $("#foto"); d.replaceChildren(h("div", {class: "fila", style: "justify-content:space-between"}, h("h2", {}, titulo(f)), h("div", {class: "fila"}, h("a", {class: "b", style: "text-decoration:none;color:inherit", href: enlace(f), download: f}, "Descargar"), h("button", {class: "b", type: "button", onclick: () => d.close()}, "Cerrar"))), h("img", {src: enlace(f), alt: titulo(f)})); d.showModal(); };
+  const orden = [...res.figuras].sort((a, b) => a.startsWith("control_") - b.startsWith("control_"));
+  return [h("div", {class: "figuras"}, orden.map(f => h("button", {type: "button", onclick: () => amplia(f)}, h("img", {src: enlace(f), alt: "", loading: "lazy"}), titulo(f))))];
+}
+const titulo = f => { if (res.titulos[f]) return res.titulos[f]; const t = f.replace(/\.\w+$/, "").replaceAll("_", " ").replace("comparacion", "comparación"); return t[0].toUpperCase() + t.slice(1); };
+function verTablas() {
+  const donde = h("div", {class: "ancho", style: "margin-top:14px;max-height:60vh"}), baja = h("a", {class: "b", style: "text-decoration:none;color:inherit"}, "Descargar CSV");
+  const pinta = async n => {
+    baja.href = enlace(n); baja.download = n; donde.replaceChildren("Leyendo…");
+    try { const d = await api("tabla", {nombre: n}); donde.replaceChildren(h("table", {}, h("thead", {}, h("tr", {}, d.columns.map(c => h("th", {}, c)))), h("tbody", {}, d.data.map(f => h("tr", {}, f.map(v => h("td", {class: typeof v === "number" ? "n" : null}, typeof v === "number" ? num(v) : v ?? "–")))))), d.cortada ? h("p", {class: "s p"}, "Se ven las primeras 300 filas.") : ""); }
+    catch (e) { donde.replaceChildren(nota(e.message)); }
+  };
+  const primera = res.tablas.includes("comparaciones.csv") ? "comparaciones.csv" : res.tablas[0];
+  const sel = h("select", {onchange: e => pinta(e.target.value)}, res.tablas.map(t => { const o = h("option", {value: t}, titulo(t)); o.selected = t === primera; return o; })); pinta(primera);
+  return [h("section", {class: "hoja"}, h("div", {class: "fila"}, h("label", {style: "flex:0 1 320px"}, "Tabla", sel), baja), donde)];
+}
+/* ---------- imágenes: las funciones TEO ---------- */
+let modo = "analisis", FN = null, cualF = "Limpiar", tareaF = null;
+const VF = {}, MIRA = {indice: 0, vista: "XY", canal: 1, t: 1};
+function cabecera() {
+  $("#modos").replaceChildren(...[["imagenes", "Imágenes"], ["analisis", "Análisis"]].map(([m, t]) => h("button", {type: "button", "aria-pressed": String(m === modo), onclick: () => { if (m !== modo) cambiaModo(m); }}, t)));
+  $("#pasos").hidden = modo !== "analisis";
+}
+async function cambiaModo(m) {
+  modo = m; cabecera(); clearTimeout(reloj);
+  if (m === "analisis") return ir(paso);
+  try { FN ||= (await api("funciones")).funciones; } catch (e) { return $("#vista").replaceChildren(nota(e.message)); }
+  verFunciones();
+}
+function verFunciones() {
+  clearTimeout(reloj);
+  const f = FN.find(x => x.nombre === cualF), tipos = [...new Set(FN.map(x => x.tipo))];
+  $("#vista").replaceChildren(h("div", {class: "dosc"},
+    h("nav", {class: "lado", "aria-label": "Funciones"}, tipos.map(t => h("div", {}, h("h3", {}, t), FN.filter(x => x.tipo === t).map(x => h("button", {type: "button", "aria-current": x.nombre === cualF ? "true" : null, onclick: () => { cualF = x.nombre; verFunciones(); }}, x.nombre.replace(t + "_", "").replaceAll("_", " ").replace(/^./, c => c.toUpperCase())))))),
+    h("div", {class: "trabajo"}, h("h1", {}, f.nombre.replaceAll("_", " ")), h("p", {class: "s"}, f.hace), ...formularioF(f))));
+}
+function valoresDe(f) {
+  const v = VF[f.nombre] ||= Object.fromEntries(f.parametros.filter(p => "defecto" in p).map(p => [p.nombre, p.defecto]));
+  if (VF.entrada && !v.entrada && f.parametros.some(p => p.nombre === "entrada")) v.entrada = VF.entrada;
+  if (!v.salida || v.salida === v._auto) { const de = v.entrada || (v.archivo || "").replace(/\.tiff?$/i, ""); if (de) v.salida = v._auto = de.replace(/[\\/]+$/, "") + "_" + f.nombre.toLowerCase(); }
+  return v;
+}
+const limpios = v => Object.fromEntries(Object.entries(v).filter(([k]) => k[0] !== "_"));
+function formularioF(f) {
+  const v = valoresDe(f), err = h("div"), sale = h("div"), mira = h("div"), entradas = {};
+  const cambiaRuta = (p, x) => { v[p.nombre] = x.trim().replace(/^"|"$/g, ""); if (p.nombre === "entrada") VF.entrada = v.entrada; if (p.nombre !== "salida") { valoresDe(f); entradas.salida.value = v.salida || ""; } if (p.nombre === "entrada") { MIRA.indice = 0; ve(); } };
+  const uno = p => {
+    if (p.clase === "carpeta" || p.clase === "archivo") {
+      const i = entradas[p.nombre] = h("input", {type: "text", spellcheck: "false", value: v[p.nombre] || "", placeholder: p.clase === "archivo" ? "Ruta del archivo" : "Ruta de la carpeta", onchange: e => cambiaRuta(p, e.target.value)});
+      return h("div", {class: "fila ruta"}, h("label", {style: "flex:1 1 320px"}, p.etiqueta, i), h("button", {class: "b", type: "button", onclick: () => navegar(i.value || VF.entrada, r => { i.value = r; cambiaRuta(p, r); }, p.clase)}, "Examinar"));
+    }
+    if (p.clase === "elegir") return h("label", {}, p.etiqueta, h("select", {onchange: e => v[p.nombre] = e.target.value}, p.opciones.map(o => { const x = h("option", {value: o}, NOMBRES[o] || o); x.selected = v[p.nombre] === o; return x; })));
+    if (p.clase === "si_no") { const c = h("input", {type: "checkbox", onchange: e => v[p.nombre] = e.target.checked}); c.checked = v[p.nombre]; return h("label", {class: "marca"}, c, p.etiqueta); }
+    return h("label", {}, p.etiqueta, h("input", {type: "text", inputmode: p.clase === "texto" ? null : "decimal", spellcheck: "false", value: v[p.nombre] ?? "", oninput: e => v[p.nombre] = e.target.value}));
+  };
+  const rutas = f.parametros.filter(p => ["carpeta", "archivo"].includes(p.clase)), otros = f.parametros.filter(p => !["carpeta", "archivo"].includes(p.clase));
+  const dibuja = f.nombre === "Recortar_dibujar", donde = () => err;
+  /* visor: la imagen de entrada y, al lado, el ensayo o el resultado */
+  let segunda = null;
+  async function ve() {
+    if (!v.entrada) { mira.replaceChildren(); return; }
+    try {
+      const a = await api("ver", {...MIRA, carpeta: v.entrada}); Object.assign(MIRA, {indice: a.indice, t: a.t, canal: a.canal, z: a.z});
+      let b = null; if (segunda) try { b = await segunda(a); } catch (e) { b = {error: e.message}; }
+      mira.replaceChildren(visor(a, b, ve));
+    } catch (e) { mira.replaceChildren(nota(e.message)); }
+  }
+  const lanza = boton(dibuja ? "Empezar a dibujar" : "Hacer en toda la carpeta", async () => {
+    if (dibuja) { await dibujar(limpios(v), sale); mira.replaceChildren(); return; }
+    sale.replaceChildren(); await api("lanzar", {nombre: f.nombre, valores: limpios(v)}); await sigue();
+  }, {clase: "si", ocupado: dibuja ? "Abriendo…" : "Trabajando…", donde});
+  const ensaya = f.ensayo ? boton("Probar en esta imagen", async () => { const vv = limpios(v); segunda = () => api("ensayar", {nombre: f.nombre, valores: vv, ver: {...MIRA}}); await ve(); }, {ocupado: "Probando…", donde}) : null;
+  async function sigue() {
+    const linea = h("p", {class: "s", "aria-live": "polite", style: "overflow-wrap:anywhere"}, "Empezando…"), para = h("button", {class: "b", type: "button", onclick: () => api("parar")}, "Parar");
+    sale.replaceChildren(h("div", {class: "fila", style: "margin-top:12px;align-items:center"}, para, linea));
+    let e;
+    while ((e = await api("estado")).corriendo) { if (e.lineas.length) linea.textContent = e.lineas.at(-1); await new Promise(r => setTimeout(r, 400)); }
+    const registro = e.lineas.length > 1 ? h("details", {}, h("summary", {}, "Registro"), h("pre", {}, e.lineas.join("\n"))) : null;
+    if (!e.ok) { sale.replaceChildren(...[nota(e.parado ? "Parado. Lo que ya estaba hecho sigue en su carpeta." : (e.lineas.at(-1) || "No ha terminado").replace(/^\w*Error: /, ""), e.parado ? "aviso" : "mal"), registro].filter(Boolean)); return; }
+    const s = await api("salidas", {carpeta: e.salida}), tabla = h("div", {class: "ancho", style: "margin-top:12px;max-height:46vh"});
+    if (s.imagenes && f.parametros.some(p => p.nombre === "entrada") && !s.proyecciones.length) { segunda = a => api("ver", {...MIRA, carpeta: e.salida, nombre: a.nombre.replace(/\.tiff?$/i, "") + ".tif"}); ve(); }
+    const usar = (t, r) => h("button", {class: "b", type: "button", onclick: () => { VF.entrada = r; for (const k in VF) if (VF[k]?._auto !== undefined || VF[k]?.entrada) { delete VF[k].entrada; delete VF[k].salida; } nota2.textContent = "Listo: las demás funciones parten ya de esa carpeta."; }}, t), nota2 = h("span", {class: "s p"});
+    sale.replaceChildren(...[h("div", {class: "nota", role: "status"}, e.lineas.at(-1).replace(/^Hecho\. \w+: /, "Hecho: ") + "."), h("div", {class: "fila", style: "align-items:center"}, boton("Abrir carpeta", () => api("abrir_carpeta", {carpeta: e.salida}), {donde}),
+      s.imagenes && !s.proyecciones.length ? [usar("Seguir con el resultado", e.salida), boton("Llevar al análisis", async () => { const d = await api("mirar", {ruta: e.salida, fuente: "imagenes"}); modo = "analisis"; cabecera(); tomar(d); }, {donde})] : null, nota2),
+      ...(s.proyecciones.length ? [h("div", {class: "pareja"}, await Promise.all(s.proyecciones.map(async n => { const q = await api("ver", {carpeta: e.salida, nombre: n, z: 1, vista: "plano"}); return cuadro(q, n); })))] : []), s.tablas.length ? tabla : null, registro].filter(Boolean));
+    if (s.tablas.length) { const d = await api("tabla", {carpeta: e.salida, nombre: s.tablas[0]}); tabla.replaceChildren(h("h2", {}, s.tablas[0]), tablaDe(d)); }
+  }
+  setTimeout(ve);
+  return [h("section", {class: "hoja"}, rutas.map(uno), otros.length ? h("div", {class: "rejilla"}, otros.map(uno)) : null, h("div", {class: "fila", style: "margin-top:18px"}, lanza, ensaya), err, sale), mira];
+}
+const NOMBRES = {media: "Media", mediana: "Mediana", debil: "Señal débil", nada: "Nada", fuera: "Lo de fuera", dentro: "Lo de dentro", "Max Intensity": "Máximo", "Average Intensity": "Media", "Sum Slices": "Suma"};
+const tablaDe = d => h("table", {}, h("thead", {}, h("tr", {}, d.columns.map(c => h("th", {}, c)))), h("tbody", {}, d.data.map(f => h("tr", {}, f.map(x => h("td", {class: typeof x === "number" ? "n" : null}, typeof x === "number" ? num(x) : x ?? "–"))))));
+function cuadro(q, pie) {
+  if (q.error) return h("figure", {}, nota(q.error, "aviso"));
+  const alto = q.alto * (MIRA.vista === "XZ" ? Math.max(1, q.aspecto) : 1);
+  return h("figure", {}, h("img", {src: "data:image/png;base64," + q.imagen, alt: pie, style: `aspect-ratio:${q.ancho}/${alto}`}), h("figcaption", {}, pie));
+}
+function visor(a, b, otra) {
+  const cambia = (k, x) => { MIRA[k] = x; otra(); }, elige = (t, k, n) => n > 1 ? h("label", {}, t, h("select", {onchange: e => cambia(k, +e.target.value)}, Array.from({length: n}, (_, i) => { const o = h("option", {value: i + 1}, i + 1); o.selected = a[k] === i + 1; return o; }))) : null;
+  const vista = h("select", {onchange: e => cambia("vista", e.target.value)}, [["XY", "Máximo XY"], ["XZ", "Máximo XZ"], ["plano", "Un plano"]].map(([v, t]) => { const o = h("option", {value: v}, t); o.selected = MIRA.vista === v; return o; }));
+  return h("section", {class: "hoja"}, h("div", {class: "fila"}, h("label", {}, "Vista", vista), elige("Canal", "canal", a.canales), elige("Tiempo", "t", a.tiempos), MIRA.vista === "plano" && a.planos > 1 ? h("label", {style: "flex:1 1 200px"}, `Plano ${a.z} de ${a.planos}`, h("input", {type: "range", min: 1, max: a.planos, value: a.z, onchange: e => cambia("z", +e.target.value)})) : null,
+    h("span", {style: "flex:1"}), h("button", {class: "b", type: "button", disabled: a.indice === 0, onclick: () => cambia("indice", a.indice - 1)}, "Anterior"), h("span", {class: "s p", style: "align-self:center"}, `${a.indice + 1} de ${a.n}`), h("button", {class: "b", type: "button", disabled: a.indice === a.n - 1, onclick: () => cambia("indice", a.indice + 1)}, "Siguiente")),
+    h("div", {class: b ? "pareja" : "sola"}, cuadro(a, a.nombre), b ? cuadro(b, "Resultado") : null));
+}
+/* Dibujar la región: un clic pone un punto, los puntos se arrastran. Guarda lo mismo que la macro de Fiji. */
+async function dibujar(v, donde) {
+  if (!v.entrada || !v.salida) throw new Error("elige las dos carpetas");
+  const vistas = ["XY", "XZ"].filter(x => v.vistas.includes(x)), {hechas} = await api("regiones", {salida: v.salida}), canal = +v.canal || 1;
+  let k = 0, n = 1, vi = 0, puntos = [], saltar = true;
+  const lienzo = h("div", {class: "lienzo"}), tit = h("h2", {"aria-live": "polite"}), err = h("div");
+  const guarda = boton("Guardar y siguiente", async () => { await api("region", {salida: v.salida, imagen: q.clave, vista: vistas[vi], borrar: v.borrar, puntos}); saltar = false; await avanza(); }, {clase: "si", ocupado: "Guardando…", donde: () => err});
+  const caja = h("section", {class: "hoja"}, tit, h("p", {class: "s p"}, "Un clic añade un punto. Arrastra un punto para moverlo. Cada imagen empieza con la región de la anterior."), lienzo,
+    h("div", {class: "fila", style: "margin-top:12px"}, guarda, h("button", {class: "b", type: "button", onclick: () => { puntos.pop(); pinta(); }}, "Quitar el último punto"), h("button", {class: "b", type: "button", onclick: () => { puntos = []; pinta(); }}, "Empezar de nuevo"), boton("Saltar esta", () => avanza(), {donde: () => err})), err);
+  let q = null;
+  async function avanza() { k++; if (k >= n) { k = 0; vi++; puntos = []; } await carga(); }
+  async function carga() {
+    for (; vi < vistas.length; ) {
+      q = await api("ver", {carpeta: v.entrada, contiene: v.contiene, indice: k, canal, vista: vistas[vi]}); n = q.n;
+      if (!hechas.some(r => r[0] === q.clave && r[1] === vistas[vi])) break;
+      k++; if (k >= n) { k = 0; vi++; puntos = []; }
+    }
+    if (vi >= vistas.length) { donde.replaceChildren(nota("Hecho: las regiones están en " + v.salida + ". Ahora toca Recortar aplicar.", ""), h("button", {class: "b si", type: "button", onclick: () => { const r = VF.Recortar_aplicar ||= {comun: true, margen: 0}; r.entrada = v.entrada; r.regiones = v.salida.replace(/[\\/]+$/, "") + (v.salida.includes("\\") ? "\\" : "/") + "regiones.csv"; cualF = "Recortar_aplicar"; verFunciones(); }}, "Aplicar las regiones")); return; }
+    tit.textContent = `${vistas[vi]}, ${k + 1} de ${n}: ${q.clave}`; pinta(); lienzo.scrollIntoView({block: "nearest"});
+  }
+  function pinta() {
+    const W = Math.min(lienzo.clientWidth || 800, innerHeight * .7 * q.ancho / q.alto * (vistas[vi] === "XZ" ? 9 : 1)), sx = W / q.ancho, sy = vistas[vi] === "XZ" ? Math.max(sx, sx * q.aspecto, 200 / q.alto) : sx, H = q.alto * sy;
+    const svg = s("svg", {width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Imagen donde se dibuja la región"}), im = s("image", {href: "data:image/png;base64," + q.imagen, width: W, height: H, preserveAspectRatio: "none"});
+    const forma = s("polygon", {fill: "#ffd60a", "fill-opacity": .16, stroke: "#ffd60a", "stroke-width": 2}); svg.append(im, forma);
+    const punto = e => { const r = svg.getBoundingClientRect(); return [Math.round(Math.min(Math.max((e.clientX - r.left) / sx, 0), q.ancho)), Math.round(Math.min(Math.max((e.clientY - r.top) / sy, 0), q.alto))]; };
+    const traza = () => forma.setAttribute("points", puntos.map(p => `${p[0] * sx},${p[1] * sy}`).join(" "));
+    const bola = i => { const c = s("circle", {cx: puntos[i][0] * sx, cy: puntos[i][1] * sy, r: 6, fill: "#fff", stroke: "#1b1b1a", "stroke-width": 2, style: "cursor:move"});
+      c.onpointerdown = e => { e.stopPropagation(); c.setPointerCapture(e.pointerId); c.onpointermove = m => { puntos[i] = punto(m); c.setAttribute("cx", puntos[i][0] * sx); c.setAttribute("cy", puntos[i][1] * sy); traza(); }; c.onpointerup = () => { c.onpointermove = null; }; }; return c; };
+    svg.onpointerdown = e => { if (e.button) return; puntos.push(punto(e)); svg.append(bola(puntos.length - 1)); traza(); guarda.disabled = puntos.length < 3; };
+    traza(); puntos.forEach((_, i) => svg.append(bola(i))); lienzo.replaceChildren(svg); guarda.disabled = puntos.length < 3;
+  }
+  donde.replaceChildren(caja); await carga();
+}
+let ancho = innerWidth; addEventListener("resize", () => { if (innerWidth !== ancho && modo === "analisis" && paso === 3 && res?.pestana === 0) { ancho = innerWidth; dibuja(); } });
+api("inicio").then(d => { inicio = d; cabecera(); ir(0); }).catch(e => $("#vista").replaceChildren(nota(e.message)));
+</script>
+</body>
+</html>

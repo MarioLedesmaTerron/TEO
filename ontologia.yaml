@@ -1,0 +1,87 @@
+# Ontología de teo. Cada pieza tiene su equivalente en el código:
+#   entidad -> una tabla      relación -> una clave o una función      proceso -> una función      medida -> una columna con unidad
+# pruebas/test_ontologia.py falla si una tabla trae una columna que no está aquí, o si un proceso apunta a una función que no existe.
+# En las columnas, <grupo>, <medida> y <zona> son nombres que pone cada proyecto.
+
+entidades:
+  bloque:     {es: "Experimento o lote: lo adquirido en las mismas condiciones"}
+  muestra:    {es: "Un organoide, un esferoide, un tejido. Es la unidad estadística", parte_de: bloque}
+  instante:   {es: "La muestra en un tiempo", parte_de: muestra, tabla: instantes.csv, clave: [muestra, t]}
+  seccion:    {es: "Corte 2D de un objeto en un plano", parte_de: objeto, clave: [t, z, seccion]}
+  objeto:     {es: "Lo que se cuenta en 3D: núcleo, célula, partícula", parte_de: instante, clave: [muestra, t, objeto]}
+  grupo:      {es: "Clase de objetos definida por una regla escrita en el proyecto, nunca por una etiqueta sin origen"}
+  superficie: {es: "Envolvente convexa de los centros de los objetos", parte_de: instante}
+  contorno:   {es: "Borde del tejido en proyección, como curva de Fourier", parte_de: instante}
+
+relaciones:
+  vecino_de:     {de: objeto, a: objeto, funcion: mundo3d.extraer.vecindad, nota: "los k más cercanos, sin contarse a sí mismo; no es simétrica"}
+  pertenece_a:   {de: objeto, a: grupo, funcion: tabla.agrupar, nota: "sí, no o no medido"}
+  dentro_de:     {de: objeto, a: superficie, funcion: mundo3d.extraer.envolvente}
+  misma_que:     {de: muestra en t, a: muestra en t+1, nota: "solo en time-lapse; es lo que lo distingue de las imágenes fijadas"}
+  mismo_objeto_que: {de: objeto en t, a: objeto en t+1, nota: "NO EXISTE: no hay seguimiento de objetos"}
+
+procesos:
+  imagen:
+    procesar:   [imagen.abrir.leer, imagen.recortar.recortar, imagen.limpiar.limpiar, imagen.proyectar.proyectar]
+    extraer:    [imagen.segmentar.segmentar_umbral, imagen.segmentar.segmentar_cellpose, imagen.cuenca.separar, imagen.medir.medir_secciones]
+    analizar:   [imagen.escala.radio_tipico, imagen.escala.altura_tipica]
+    visualizar: [imagen.dibujar.control, imagen.dibujar.pintar]
+  3D:
+    procesar:   [mundo3d.procesar.unir_por_solape, mundo3d.procesar.leer_secciones, mundo3d.procesar.ejes_tejido]
+    extraer:    [mundo3d.extraer.objetos_desde_secciones, mundo3d.extraer.medir]
+    analizar:   [mundo3d.analizar.resumir, mundo3d.analizar.perfiles, mundo3d.analizar.mapas, mundo3d.analizar.comparar_fijadas]
+  4D:
+    procesar:   [mundo4d.procesar.revisar_series, mundo4d.procesar.ejes_iniciales]
+    extraer:    [mundo4d.extraer.contornos, mundo4d.extraer.respecto_al_inicio]
+    analizar:   [mundo4d.analizar.tasas, mundo4d.analizar.deformacion, mundo4d.analizar.comparar_timelapse]
+
+# Funciones TEO: una macro de Fiji y una función de Python cada una (teo.funciones)
+funciones:
+  Abrir_separar:        {entra: [archivo], sale: imagenes}
+  Abrir_juntar:         {entra: [imagenes], sale: imagenes}
+  Recortar_dibujar:     {entra: [imagenes], sale: regiones.csv}
+  Recortar_aplicar:     {entra: [imagenes, regiones.csv], sale: imagenes, ademas: cajas.csv}
+  Limpiar:              {entra: [imagenes], sale: imagenes}
+  Limpiar_restar_canal: {entra: [imagenes], sale: imagenes}
+  Segmentar:            {entra: [imagenes], sale: mascaras}
+  Escala:               {entra: [imagenes], sale: escala.csv}
+  Medir:                {entra: [imagenes, mascaras], sale: secciones.csv}
+  Proyectar:            {entra: [imagenes], sale: proyecciones}
+  Dibujar:              {entra: [imagenes, secciones.csv], sale: imagenes}
+
+medidas:
+  seccion:
+    identidad:     {columnas: [imagen, t, z, seccion], definicion: "seccion: número dentro de su plano, de arriba abajo"}
+    tamano:        {columnas: [area], unidad: píxeles}
+    posicion:      {columnas: [x, y], unidad: "píxeles, desde 0"}
+    forma:         {columnas: [A, B, angulo], unidad: "píxeles y grados", definicion: "ejes de la elipse con los mismos momentos y la misma área; ángulo desde el eje x hacia abajo"}
+    senal:         {columnas: ["media_c<canal>"], definicion: "intensidad media del canal dentro de la sección"}
+  objeto:
+    identidad:     {columnas: [muestra, t, condicion, bloque, objeto]}
+    posicion:      {columnas: [x, y, z], unidad: µm}
+    volumen:       {columnas: [vol], unidad: µm³, definicion: "de la tabla de entrada, o suma de áreas de sección · dxy² · dz"}
+    orientacion:   {columnas: [eje_x, eje_y, eje_z], unidad: vector unitario, ojo: "si el objeto está estirado en Z por la óptica, mide la óptica"}
+    grupo:         {columnas: ["es_<grupo>", "es_<grupo>_sup"], unidad: "0/1, vacío si no se midió", definicion: "_sup: además está en la superficie"}
+    propia:        {columnas: ["med_<medida>"], unidad: la de la tabla de entrada}
+    vecindad:      {columnas: [knn_um], unidad: µm, definicion: "media de la distancia a los k = 5 vecinos"}
+    mezcla:        {columnas: ["vecinos_<grupo>"], unidad: fracción}
+    profundidad:   {columnas: [prof_um], unidad: µm, definicion: "distancia a la envolvente; 0 en la superficie"}
+    capa:          {columnas: [capa], unidad: sí/no, definicion: "entre el 10 % más externo de su sector angular"}
+    coordenadas_del_tejido: {columnas: [u, v, w, rho, theta, phi], unidad: "µm y grados", definicion: "desde el centro, en los ejes principales del tejido; reproducibles, no anatómicos"}
+  instante:
+    identidad:     {columnas: [muestra, t, condicion, bloque]}
+    recuento:      {columnas: [n, "n_<grupo>"]}
+    composicion:   {columnas: ["frac_<grupo>"], unidad: fracción}
+    empaquetamiento: {columnas: [knn_um, knn_p10_um, knn_cv, densidad], unidad: "µm; objetos por 1000 µm³"}
+    tamano:        {columnas: [vol_tejido_um3, area_um2, vol_objeto_um3, "vol_<grupo>_um3", "area_<grupo>_um2"], ojo: "la envolvente convexa rellena las concavidades"}
+    forma:         {columnas: [esfericidad, aspecto]}
+    propia:        {columnas: ["media_<medida>"]}
+    posicion_radial: {columnas: ["centralidad_<grupo>"], definicion: "distancia media al centro del grupo entre la de todos; < 1 = hacia dentro"}
+    segregacion:   {columnas: [segregacion], definicion: "vecinos del mismo grupo menos los esperados por azar; 0 = mezclado"}
+    orden:         {columnas: [desorden], definicion: "0 = alineados, 0,67 = al azar"}
+    por_zona:      {columnas: ["<zona>: fracción", "<zona>: knn_um", "<zona>: <grupo>"]}
+  muestra:
+    tasa:          {definicion: "pendiente de cada medida del instante frente al tiempo; relativa (logarítmica) en recuentos y tamaños", tabla: tasas_por_muestra.csv}
+    avance_del_borde: {columnas: [velocidad_contorno], unidad: µm por unidad de tiempo, definicion: "desplazamiento del contorno en su normal"}
+
+estandares_que_enlazar: {imagen: OME-Zarr, tipos_celulares: Cell Ontology, ensayos: OBI, operaciones: EDAM-bioimaging}

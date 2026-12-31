@@ -1,0 +1,18 @@
+# La misma muestra en todos los tiempos: sale una tasa por muestra y se comparan tasas.
+nombre: Ejemplo de time-lapse
+tipo: timelapse
+objeto: células
+tabla: datos/series.csv
+muestra: {columna: serie, extrae: '((?:control|tratado)_\d+)'}
+tiempo: {de: frame, cero: 1, factor: 0.5}      # 30 minutos por imagen
+unidad_tiempo: h
+condicion: tratamiento
+referencia: control
+coordenadas: [x, y, z]                         # ya en µm
+volumen: volumen
+grupos:
+  positivas: {valor: marcador, min: 120}
+medidas: [marcador]
+zonas: {superficie: [0, 10], interior: [10, 1000]}
+figuras: [n, vol_tejido_um3, knn_um, frac_positivas, esfericidad]
+limites_perfil: [0, 40]

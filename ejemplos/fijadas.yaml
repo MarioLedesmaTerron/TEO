@@ -1,0 +1,26 @@
+# Muestras distintas en cada tiempo. La muestra, el tiempo y el experimento salen de columnas o de un trozo del nombre.
+nombre: Ejemplo de imágenes fijadas
+tipo: fijadas
+objeto: núcleos
+tabla: datos/objetos.csv
+metadatos: {archivo: datos/muestras.csv, clave: muestra, columnas: [tratamiento, experimento]}
+excluir: {archivo: datos/descartadas.csv, clave: muestra}
+muestra: muestra
+tiempo: {de: {columna: muestra, extrae: 'dia-(\d+)'}}
+unidad_tiempo: día
+condicion: tratamiento
+referencia: control
+bloque: experimento              # se compara dentro de cada experimento
+coordenadas: [x, y, z]
+volumen: volumen
+escala_um: [0.5, 0.5, 2]
+eje_objeto: [eje_x, eje_y, eje_z]
+grupos:
+  tipoA: {columna: tipo, empieza: A}
+  tipoB: {columna: tipo, empieza: B}
+  positivos: {senal: marcador, min: 0.25, solo_en: [exp1, exp2]}      # en los demás experimentos no se midió
+excluyentes: [tipoA, tipoB]
+zonas: {superficie: [0, 10], intermedia: [10, 30], fondo: [30, 1000]}
+figuras: [n, vol_tejido_um3, knn_um, frac_tipoA, segregacion, esfericidad]
+perfil: [knn_um, es_tipoA]
+limite_mapa: 150

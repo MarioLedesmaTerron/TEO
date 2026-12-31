@@ -1,0 +1,24 @@
+[project]
+name = "teo"
+version = "0.1.0"
+description = "TEO, Tissue Emergence Organizator: análisis de imagen de sistemas multicelulares, en Python y en Fiji"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "pandas", "matplotlib", "contourpy", "tifffile", "pyyaml"]
+
+[project.optional-dependencies]
+segmentar = ["cellpose"]
+excel = ["openpyxl"]
+pruebas = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project.scripts]
+teo = "teo.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["teo*"]
+
+[tool.setuptools.package-data]
+"teo.app" = ["*.html"]
