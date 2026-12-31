@@ -134,6 +134,13 @@ Un grupo de objetos se define de tres maneras: por etiqueta (`{columna, empieza}
 | `tendencia_por_tiempo.csv` | solo fijadas: cambio de la población con el tiempo e intervalo del 95 % |
 | `tasas_por_muestra.csv`, `deformacion_contorno.csv`, `revision_series.csv` | solo time-lapse |
 
+## Datos sintéticos
+
+En [`data/`](data/) hay dos cuadernos que inventan imágenes de tres canales, unas fijadas y otras en time-lapse, con sus máscaras correctas y con errores puestos a
+propósito: del microscopio (planos perdidos o movidos, desenfoque, saturación, sombras, saltos) y de la segmentación (fusiones, particiones, pérdidas).
+Sirven para entrenar y para comprobar un método sabiendo la respuesta. Al final de cada uno, TEO analiza esas imágenes y se compara con la verdad.
+El código está en `teo/sintetico.py`.
+
 ## Qué significa cada cosa
 
 `ontologia.yaml` define entidades, relaciones, procesos y medidas, con su unidad. Las pruebas fallan si el código produce una columna
@@ -148,7 +155,12 @@ que no está definida ahí.
 - **El n de cada comparación está en la tabla** y puede ser menor que el de la figura: un experimento sin las dos condiciones no cuenta.
 - **«No teñido» no es «negativo».** Se declara con `solo_en` y queda vacío.
 - **`Limpiar` cambia el contraste y el fondo de cada plano por separado.** Sirve para segmentar; las intensidades se miden en la imagen original.
-- **El método «umbral» del análisis no es `Segmentar`.** Asigna cada píxel al centro más cercano en vez de usar el Watershed.
+- **El método «umbral» del análisis no es `Segmentar`, y se queda corto si el brillo varía mucho.** En las 16 fijadas sintéticas recupera el 36 % de las secciones; `Limpiar` y `Segmentar`, el 86 %.
 - **Solo se ha probado con imágenes sintéticas**, y Cellpose no se ha ejecutado todavía.
 - **El método «umbral» es para objetos redondeados y con buen contraste.** Para lo demás, Cellpose (`pip install cellpose`).
 - **Los píxeles tienen que ser cuadrados** (misma escala en x e y) si se parte de imágenes.
+
+## Autor y licencia
+
+Mario Ledesma Terron, [mario.ledesmaterron@gmail.com](mailto:mario.ledesmaterron@gmail.com). Licencia [MIT](LICENSE): se puede usar, cambiar y redistribuir
+conservando el aviso de autoría.

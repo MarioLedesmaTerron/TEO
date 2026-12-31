@@ -3,6 +3,9 @@ name = "teo"
 version = "0.1.0"
 description = "TEO, Tissue Emergence Organizator: análisis de imagen de sistemas multicelulares, en Python y en Fiji"
 requires-python = ">=3.10"
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [{name = "Mario Ledesma Terron", email = "mario.ledesmaterron@gmail.com"}]
 dependencies = ["numpy", "scipy", "pandas", "matplotlib", "contourpy", "tifffile", "pyyaml"]
 
 [project.optional-dependencies]

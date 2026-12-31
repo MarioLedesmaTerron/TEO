@@ -8,3 +8,5 @@ salidas/
 *.csv.gz
 *.txt
 *.xlsx
+data/*/
+.ipynb_checkpoints/
